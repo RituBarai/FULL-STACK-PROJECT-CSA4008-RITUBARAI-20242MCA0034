@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌐 Global theme variables */
+:root {
+  --foreground-rgb: 0, 0, 0; /* black text by default */
+  --background-start-rgb: 245, 245, 245; /* soft white gradient start */
+  --background-end-rgb: 255, 255, 255;   /* white background end */
+  --neon-accent: #d386fa; /* neon purple */
+  --neon-hover: #ae3ffb;  /* deeper neon glow */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255; /* white text in dark mode */
+    --background-start-rgb: 5, 5, 5;   /* deep black gradient start */
+    --background-end-rgb: 10, 10, 10;  /* deep black background end */
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  font-family: 'Inter', sans-serif;
+}
+
+/* 🎯 Links with neon hover effect */
+a {
+  text-decoration: none;
+  color: var(--neon-accent);
+  transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--neon-hover);
+  text-shadow: 0 0 6px var(--neon-hover);
+  transform: scale(1.03);
+}
+
+/* ✅ Optional: selection highlight */
+::selection {
+  background-color: var(--neon-accent);
+  color: #000;
+}
